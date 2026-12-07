@@ -2,7 +2,8 @@ export type CardCondition = 'NM' | 'LP' | 'MP' | 'HP' | 'DMG'
 
 export interface Profile {
   id: string
-  username: string | null
+  username: string
+  email: string
   avatar_url: string | null
   bio: string | null
   favorite_card_id: string | null
@@ -10,39 +11,23 @@ export interface Profile {
   updated_at: string
 }
 
-export interface CardSet {
-  id: string
-  name: string
-  series: string | null
-  release_date: string | null
-  total_cards: number
-  symbol_url: string | null
-  logo_url: string | null
-  created_at: string
-}
-
 export interface Card {
   id: string
-  set_id: string
-  number: string
+  card_code: string
   name: string
+  franchise: string
   rarity: string | null
-  card_type: string | null
-  supertype: string | null
-  image_url: string | null
-  image_url_hi: string | null
-  metadata: Record<string, unknown>
+  image_url: string
+  video_url: string | null
+  pack_id: string | null
   created_at: string
 }
 
-export interface UserCollectionItem {
+export interface UserCard {
   id: string
   user_id: string
   card_id: string
+  unlocked_via_pack_id: string | null
   quantity: number
-  condition: CardCondition
-  variant: string
-  notes: string | null
-  created_at: string
-  updated_at: string
+  obtained_at: string
 }

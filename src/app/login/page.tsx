@@ -19,6 +19,11 @@ export default function LoginPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (mode === "register" && !username.trim()) {
+      setMessage({ type: "error", text: "Escribe un nombre de usuario." });
+      return;
+    }
+
     setLoading(true);
     setMessage(null);
 
@@ -44,8 +49,12 @@ export default function LoginPage() {
         password,
         options: {
           data: {
-            username: username.trim() || undefined,
+            username: username.trim(),
           },
+          emailRedirectTo: new URL(
+            "/auth/callback",
+            window.location.origin
+          ).toString(),
         },
       });
 
@@ -64,40 +73,42 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#1c1b1b]">
+    <div className="app-shell flex min-h-screen flex-col">
       <Navbar variant="red" />
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-6 py-12">
-        <div className="rounded-xl border border-zinc-700 bg-[#262526] p-8 shadow-xl">
-          <h1 className="text-3xl font-bold tracking-[-0.02em] text-white">
+      <main className="login-layout">
+        <div className="login-card">
+          <p className="eyebrow">{mode === "login" ? "Qué bueno verte" : "Únete a la colección"}</p>
+          <h1 className="page-title">
             {mode === "login" ? "Iniciar Sesión" : "Crear Cuenta"}
           </h1>
-          <p className="mt-2 text-sm text-zinc-400">
+          <p className="page-subtitle">
             Accede para gestionar tu colección, perfil y canjear códigos.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="auth-form">
             {mode === "register" && (
-              <div className="flex flex-col gap-1.5">
+              <div className="form-field">
                 <label
                   htmlFor="reg-username"
-                  className="text-sm font-medium text-zinc-200"
+                  className="field-label"
                 >
                   Nombre de usuario
                 </label>
                 <input
                   id="reg-username"
                   type="text"
+                  required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="h-11 rounded-md border-2 border-black bg-[#d9d9d9] px-3 text-black focus:outline-none"
+                  className="field-input"
                 />
               </div>
             )}
 
-            <div className="flex flex-col gap-1.5">
+            <div className="form-field">
               <label
                 htmlFor="auth-email"
-                className="text-sm font-medium text-zinc-200"
+                className="field-label"
               >
                 Correo Electrónico
               </label>
@@ -107,14 +118,14 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-11 rounded-md border-2 border-black bg-[#d9d9d9] px-3 text-black focus:outline-none"
+                className="field-input"
               />
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="form-field">
               <label
                 htmlFor="auth-password"
-                className="text-sm font-medium text-zinc-200"
+                className="field-label"
               >
                 Contraseña
               </label>
@@ -125,16 +136,16 @@ export default function LoginPage() {
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-11 rounded-md border-2 border-black bg-[#d9d9d9] px-3 text-black focus:outline-none"
+                className="field-input"
               />
             </div>
 
             {message && (
               <p
-                className={`rounded-md px-3 py-2 text-sm ${
+                className={`status-message ${
                   message.type === "error"
-                    ? "bg-red-950/70 text-red-200 border border-red-500/40"
-                    : "bg-emerald-950/70 text-emerald-200 border border-emerald-500/40"
+                    ? "status-error"
+                    : "status-success"
                 }`}
               >
                 {message.text}
@@ -144,7 +155,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 h-12 rounded-lg bg-[#f4b743] text-lg font-semibold text-black transition hover:bg-[#e5a832] disabled:opacity-60"
+              className="button-primary w-full"
             >
               {loading
                 ? "Procesando..."
@@ -154,7 +165,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-zinc-400">
+          <div className="auth-switch">
             {mode === "login" ? (
               <>
                 ¿No tienes cuenta?{" "}
@@ -164,7 +175,6 @@ export default function LoginPage() {
                     setMode("register");
                     setMessage(null);
                   }}
-                  className="font-semibold text-[#f4b743] hover:underline"
                 >
                   Regístrate aquí
                 </button>
@@ -178,7 +188,6 @@ export default function LoginPage() {
                     setMode("login");
                     setMessage(null);
                   }}
-                  className="font-semibold text-[#f4b743] hover:underline"
                 >
                   Inicia sesión
                 </button>

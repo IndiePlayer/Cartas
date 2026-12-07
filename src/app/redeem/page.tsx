@@ -1,9 +1,11 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { Navbar } from "@/components/Navbar";
 import { RedeemClient } from "@/components/RedeemClient";
 import { createClient } from "@/lib/supabase/server";
 
 async function RedeemContent() {
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },
@@ -14,7 +16,7 @@ async function RedeemContent() {
 
 export default function RedeemPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#1c1b1b]">
+    <div className="app-shell flex min-h-screen flex-col">
       <Navbar variant="red" />
       <Suspense
         fallback={
