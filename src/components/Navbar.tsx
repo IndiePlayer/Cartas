@@ -72,6 +72,21 @@ export function Navbar({ variant = "red" }: NavbarProps) {
           >
             Ingresar Codigo
           </Link>
+
+          <Image
+            src={sepSrc}
+            alt=""
+            width={18}
+            height={18}
+            className="nav-separator"
+          />
+
+          <Link
+            href="/final"
+            className={pathname === "/final" ? "nav-active" : ""}
+          >
+            Completado
+          </Link>
         </nav>
       </div>
     </header>

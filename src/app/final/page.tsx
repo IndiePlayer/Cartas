@@ -35,6 +35,7 @@ async function FinalContent() {
       <section className="finale-message">
         <p className="eyebrow">Colección completada</p>
         <h1>{FINAL_COLLECTION_MESSAGE}</h1>
+        <p>Espero te guste mucho la sorpresa que te preparé, te amo muchisimo y espero que hayas disfrutado coleccionar las cartas tanto como yo disfrute haciendo la pagina, te amo muchisimo mi amor y recuerda que siempre estare para ti</p>
         <Link href="/" className="button-secondary">
           Volver a mi colección
         </Link>
