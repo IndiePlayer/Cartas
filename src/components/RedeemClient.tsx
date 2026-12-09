@@ -135,7 +135,7 @@ export function RedeemClient({ isAuthenticated }: RedeemClientProps) {
           <p className="eyebrow">Cómo funciona</p>
           <ol className="redeem-steps">
             <li><span>01</span> Introduce el código impreso en el sobre.</li>
-            <li><span>02</span> El código se valida una sola vez.</li>
+            <li><span>02</span> El código puede usarlo cada usuario una vez.</li>
             <li><span>03</span> Se revelan solo las cartas de ese sobre.</li>
           </ol>
         </aside>

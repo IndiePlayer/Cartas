@@ -51,15 +51,6 @@ begin
     raise exception 'Código inválido o no encontrado.';
   end if;
 
-  if v_code_row.redeemed_by is not null then
-    raise exception 'Este código ya fue reclamado.';
-  end if;
-
-  update public.redeem_codes
-  set redeemed_by = v_user_id,
-      redeemed_at = now()
-  where id = v_code_row.id;
-
   for v_card in
     select *
     from public.cards
