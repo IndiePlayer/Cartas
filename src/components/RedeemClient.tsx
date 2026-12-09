@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import type { Card } from "@/types/database";
+import { CardDetailModal } from "@/components/CardDetailModal";
 import { CardSlot } from "@/components/CardSlot";
 
 interface RedeemClientProps {
@@ -18,6 +19,7 @@ export function RedeemClient({ isAuthenticated }: RedeemClientProps) {
     text: string;
   } | null>(null);
   const [obtainedCards, setObtainedCards] = useState<Card[]>([]);
+  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
 
   async function handleRedeem(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,6 +37,7 @@ export function RedeemClient({ isAuthenticated }: RedeemClientProps) {
     setLoading(true);
     setStatus(null);
     setObtainedCards([]);
+    setSelectedCard(null);
 
     const supabase = createClient();
     const { data, error } = await supabase.rpc("redeem_pack_code", {
@@ -160,12 +163,26 @@ export function RedeemClient({ isAuthenticated }: RedeemClientProps) {
                 imageUrl={card.image_url}
                 rarity={card.rarity}
                 ownedQuantity={1}
+                highlighted={selectedCard?.id === card.id}
+                eagerlyLoadImage={index < 4}
                 revealed
+                onClick={() => setSelectedCard(card)}
               />
             ))}
           </div>
         </section>
       )}
+      <CardDetailModal
+        key={selectedCard?.id ?? "closed"}
+        card={selectedCard}
+        isOwned={Boolean(selectedCard)}
+        ownedQuantity={
+          selectedCard
+            ? obtainedCards.filter((item) => item.id === selectedCard.id).length
+            : 0
+        }
+        onClose={() => setSelectedCard(null)}
+      />
     </main>
   );
 }
