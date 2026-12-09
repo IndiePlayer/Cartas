@@ -34,7 +34,7 @@ async function FinalContent() {
       <FinaleCanvas />
       <section className="finale-message">
         <p className="eyebrow">Colección completada</p>
-        <h1>{FINAL_COLLECTION_MESSAGE}</h1>
+        <h2>{FINAL_COLLECTION_MESSAGE}</h2>
         <br></br>
         <p>
           <a

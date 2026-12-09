@@ -608,6 +608,276 @@ textarea:focus-visible {
   font-size: 0.78rem;
 }
 
+.card-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  background: rgba(8, 6, 8, 0.86);
+}
+
+.card-modal {
+  position: relative;
+  width: min(100%, 880px);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.25rem;
+  background: linear-gradient(155deg, rgba(35, 27, 30, 0.98), rgba(18, 14, 16, 0.99));
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.6);
+}
+
+.card-modal-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(16, 12, 14, 0.88);
+  color: #f5ecee;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.card-modal-close:hover {
+  border-color: rgba(255, 91, 111, 0.6);
+  background: rgba(225, 29, 50, 0.22);
+}
+
+.card-modal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.card-modal-stage {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.card-modal-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(12, 10, 12, 0.65);
+  padding: 0.25rem;
+}
+
+.card-modal-tab {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.42rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.card-modal-tab.is-active {
+  background: rgba(225, 29, 50, 0.25);
+  color: #fff;
+}
+
+.card-modal-image-frame {
+  display: flex;
+  width: 100%;
+  max-height: min(64dvh, 560px);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.95rem;
+  background: radial-gradient(ellipse at center, rgba(133, 22, 38, 0.16), rgba(12, 10, 12, 0.92));
+  padding: 0.5rem;
+}
+
+.card-modal-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(min(64dvh, 560px) - 1rem);
+  border-radius: 0.6rem;
+  object-fit: contain;
+}
+
+.card-modal-video-frame {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.95rem;
+  background: #090709;
+}
+
+.card-modal-video-frame.is-shorts {
+  width: min(100%, 340px);
+  max-height: 66dvh;
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+
+.card-modal-video-frame.is-landscape {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: min(62dvh, 520px);
+}
+
+.card-modal-iframe,
+.card-modal-native-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.card-modal-native-video {
+  max-height: min(64dvh, 560px);
+  border-radius: 0.95rem;
+  background: #090709;
+}
+
+.card-modal-fallback {
+  display: flex;
+  width: 100%;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 0.95rem;
+  padding: 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.card-modal-fallback img {
+  filter: brightness(0) invert(1);
+}
+
+.card-modal-info {
+  min-width: 0;
+  padding-right: 2.25rem;
+}
+
+.card-modal-title {
+  margin: 0;
+  color: #fff9fa;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.card-modal-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+}
+
+.card-modal-meta > div {
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.75rem 0.9rem;
+}
+
+.card-modal-meta dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-modal-meta dd {
+  margin: 0.25rem 0 0;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.card-modal-external {
+  width: 100%;
+  margin-top: 1.15rem;
+}
+
+.card-modal-locked {
+  display: flex;
+  max-width: 420px;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: auto;
+  padding-top: 0.75rem;
+  text-align: center;
+}
+
+.card-modal-locked .eyebrow {
+  margin-top: 1.15rem;
+}
+
+.card-modal-locked-copy {
+  margin: 0.6rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.card-modal-locked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (max-width: 740px) {
+  .card-modal-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    padding-top: 2rem;
+  }
+
+  .card-modal-info {
+    padding-right: 0;
+  }
+
+  .card-modal-image-frame {
+    max-height: min(52dvh, 420px);
+  }
+
+  .card-modal-image {
+    max-height: calc(min(52dvh, 420px) - 1rem);
+  }
+
+  .card-modal-video-frame.is-shorts {
+    width: min(100%, 300px);
+    max-height: 58dvh;
+  }
+}
+
 .redeem-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
@@ -1011,7 +1281,7 @@ textarea:focus-visible {
 .finale-page {
   position: relative;
   display: grid;
-  min-height: calc(100vh - 88px);
+  flex: 1;
   overflow: hidden;
   place-items: center;
   background: radial-gradient(ellipse at center, #211216, #0c090b 68%);

@@ -26,19 +26,45 @@ export function FinaleCanvas() {
     let frame = 0;
     let animationFrame = 0;
     let sparks: Spark[] = [];
-    let pointer = { x: -1, y: -1, active: false };
+    let pointer = { clientX: -1, clientY: -1, active: false };
     let pixelRatio = 1;
 
-    function resizeCanvas() {
+    function syncCanvasSize(bounds: DOMRect) {
       const currentCanvas = canvasRef.current;
       if (!currentCanvas) return;
       const currentContext = currentCanvas.getContext("2d");
       if (!currentContext) return;
-      const bounds = currentCanvas.getBoundingClientRect();
-      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      currentCanvas.width = Math.floor(bounds.width * pixelRatio);
-      currentCanvas.height = Math.floor(bounds.height * pixelRatio);
-      currentContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      if (bounds.width <= 0 || bounds.height <= 0) return;
+
+      const nextPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const targetWidth = Math.max(1, Math.round(bounds.width * nextPixelRatio));
+      const targetHeight = Math.max(1, Math.round(bounds.height * nextPixelRatio));
+
+      if (
+        currentCanvas.width !== targetWidth ||
+        currentCanvas.height !== targetHeight ||
+        pixelRatio !== nextPixelRatio
+      ) {
+        pixelRatio = nextPixelRatio;
+        currentCanvas.width = targetWidth;
+        currentCanvas.height = targetHeight;
+      }
+
+      // Map CSS pixels directly to the backing store even if container dimensions changed without a window resize.
+      currentContext.setTransform(
+        targetWidth / bounds.width,
+        0,
+        0,
+        targetHeight / bounds.height,
+        0,
+        0
+      );
+    }
+
+    function resizeCanvas() {
+      const currentCanvas = canvasRef.current;
+      if (!currentCanvas) return;
+      syncCanvasSize(currentCanvas.getBoundingClientRect());
     }
 
     function burst(x: number, y: number) {
@@ -62,11 +88,9 @@ export function FinaleCanvas() {
     }
 
     function handlePointerMove(event: PointerEvent) {
-      const bounds = canvasRef.current?.getBoundingClientRect();
-      if (!bounds) return;
       pointer = {
-        x: event.clientX - bounds.left,
-        y: event.clientY - bounds.top,
+        clientX: event.clientX,
+        clientY: event.clientY,
         active: true,
       };
     }
@@ -76,10 +100,17 @@ export function FinaleCanvas() {
     }
 
     function animate() {
-      const currentContext = canvasRef.current?.getContext("2d");
+      const currentCanvas = canvasRef.current;
+      if (!currentCanvas) return;
+      const currentContext = currentCanvas.getContext("2d");
       if (!currentContext) return;
-      const bounds = canvasRef.current?.getBoundingClientRect();
-      if (!bounds) return;
+      const bounds = currentCanvas.getBoundingClientRect();
+      if (bounds.width <= 0 || bounds.height <= 0) {
+        animationFrame = window.requestAnimationFrame(animate);
+        return;
+      }
+
+      syncCanvasSize(bounds);
       frame += 1;
       currentContext.fillStyle = "rgba(10, 8, 12, 0.2)";
       currentContext.fillRect(0, 0, bounds.width, bounds.height);
@@ -92,16 +123,25 @@ export function FinaleCanvas() {
       }
 
       if (pointer.active && frame % 2 === 0) {
-        sparks.push({
-          x: pointer.x + (Math.random() - 0.5) * 3,
-          y: pointer.y + (Math.random() - 0.5) * 3,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: (Math.random() - 0.5) * 0.9,
-          life: 14 + Math.random() * 12,
-          maxLife: 26,
-          color: COLORS[Math.floor(Math.random() * COLORS.length)],
-          size: 1.3 + Math.random() * 2.4,
-        });
+        const pointerX = pointer.clientX - bounds.left;
+        const pointerY = pointer.clientY - bounds.top;
+        if (
+          pointerX >= 0 &&
+          pointerX <= bounds.width &&
+          pointerY >= 0 &&
+          pointerY <= bounds.height
+        ) {
+          sparks.push({
+            x: pointerX + (Math.random() - 0.5) * 3,
+            y: pointerY + (Math.random() - 0.5) * 3,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: (Math.random() - 0.5) * 0.9,
+            life: 14 + Math.random() * 12,
+            maxLife: 26,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            size: 1.3 + Math.random() * 2.4,
+          });
+        }
       }
 
       sparks = sparks.filter((spark) => spark.life > 0);
@@ -126,6 +166,9 @@ export function FinaleCanvas() {
     }
 
     resizeCanvas();
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(resizeCanvas) : null;
+    resizeObserver?.observe(canvas);
     window.addEventListener("resize", resizeCanvas);
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerleave", handlePointerLeave);
@@ -133,6 +176,7 @@ export function FinaleCanvas() {
 
     return () => {
       window.cancelAnimationFrame(animationFrame);
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", resizeCanvas);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", handlePointerLeave);

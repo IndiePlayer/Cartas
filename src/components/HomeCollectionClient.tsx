@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Card } from "@/types/database";
+import { CardDetailModal } from "@/components/CardDetailModal";
 import { CardSlot } from "@/components/CardSlot";
 
 interface HomeCollectionClientProps {
@@ -161,31 +162,6 @@ export function HomeCollectionClient({
         </section>
       )}
 
-      {activeCard && (
-        <section className="selected-card-panel">
-          <div>
-            <p className="eyebrow">Carta seleccionada</p>
-            {activeCardIsOwned ? (
-              <>
-                <h2>{activeCard.name}</h2>
-                <p>
-                  {activeCard.card_code} <span aria-hidden="true">·</span>{" "}
-                  {activeCard.franchise}
-                  {activeCard.rarity && (
-                    <> <span aria-hidden="true">·</span> {activeCard.rarity}</>
-                  )}
-                </p>
-              </>
-            ) : (
-              <>
-                <h2>Aún no descubierta</h2>
-                <p>Canjea el código del sobre al que pertenece esta carta.</p>
-              </>
-            )}
-          </div>
-        </section>
-      )}
-
       <p className="catalog-results-meta" aria-live="polite">
         Mostrando {filteredCards.length} de {initialCards.length} cartas
       </p>
@@ -201,7 +177,7 @@ export function HomeCollectionClient({
               rarity={card.rarity}
               ownedQuantity={initialOwnedMap[card.id] ?? 0}
               highlighted={selectedCardId === card.id}
-              eagerlyLoadImage={index === 0}
+              eagerlyLoadImage={index < 4}
               onClick={() => setSelectedCardId(card.id)}
             />
           ))
@@ -213,6 +189,13 @@ export function HomeCollectionClient({
           </div>
         )}
       </section>
+      <CardDetailModal
+        key={activeCard?.id ?? "closed"}
+        card={activeCard}
+        isOwned={activeCardIsOwned}
+        ownedQuantity={activeCard ? (initialOwnedMap[activeCard.id] ?? 0) : 0}
+        onClose={() => setSelectedCardId(null)}
+      />
     </main>
   );
 }
