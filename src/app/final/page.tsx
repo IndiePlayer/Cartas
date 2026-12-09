@@ -34,12 +34,11 @@ async function FinalContent() {
       <FinaleCanvas />
       <section className="finale-message">
         <p className="eyebrow">Colección completada</p>
-        <h1>{FINAL_COLLECTION_MESSAGE}</h1>
-        <p>
-          Espero te guste mucho la sorpresa que te preparé, te amo muchisimo y
+        <h1>Espero te guste mucho la sorpresa que te preparé, te amo muchisimo y
           espero que hayas disfrutado coleccionar las cartas tanto como yo
           disfrute haciendo la pagina, te amo muchisimo mi amor y recuerda que
-          siempre estare para ti.{" "}
+          siempre estare para ti.</h1>
+        <p>
           <a
             href="https://youtube.com/playlist?list=PLZGolex_1lnw&si=W4mEwT7wohQb7tKi"
             target="_blank"
