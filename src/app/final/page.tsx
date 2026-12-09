@@ -34,10 +34,11 @@ async function FinalContent() {
       <FinaleCanvas />
       <section className="finale-message">
         <p className="eyebrow">Colección completada</p>
-        <h1>Espero te guste mucho la sorpresa que te preparé, te amo muchisimo y
+        <h2>Espero te guste mucho la sorpresa que te preparé, te amo muchisimo y
           espero que hayas disfrutado coleccionar las cartas tanto como yo
           disfrute haciendo la pagina, te amo muchisimo mi amor y recuerda que
-          siempre estare para ti.</h1>
+          siempre estare para ti.</h2> 
+          <br></br>
         <p>
           <a
             href="https://youtube.com/playlist?list=PLZGolex_1lnw&si=W4mEwT7wohQb7tKi"
@@ -48,6 +49,8 @@ async function FinalContent() {
           </a>{" "}
           están todos los videos de las cartas de FNAF, para que puedas verlos.
         </p>
+        <br></br>
+        
         <Link href="/" className="button-secondary">
           Volver a mi colección
         </Link>

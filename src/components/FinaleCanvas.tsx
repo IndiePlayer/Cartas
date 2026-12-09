@@ -34,9 +34,10 @@ export function FinaleCanvas() {
       if (!currentCanvas) return;
       const currentContext = currentCanvas.getContext("2d");
       if (!currentContext) return;
+      const bounds = currentCanvas.getBoundingClientRect();
       pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      currentCanvas.width = Math.floor(window.innerWidth * pixelRatio);
-      currentCanvas.height = Math.floor(window.innerHeight * pixelRatio);
+      currentCanvas.width = Math.floor(bounds.width * pixelRatio);
+      currentCanvas.height = Math.floor(bounds.height * pixelRatio);
       currentContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     }
 
@@ -61,7 +62,13 @@ export function FinaleCanvas() {
     }
 
     function handlePointerMove(event: PointerEvent) {
-      pointer = { x: event.clientX, y: event.clientY, active: true };
+      const bounds = canvasRef.current?.getBoundingClientRect();
+      if (!bounds) return;
+      pointer = {
+        x: event.clientX - bounds.left,
+        y: event.clientY - bounds.top,
+        active: true,
+      };
     }
 
     function handlePointerLeave() {
@@ -71,25 +78,27 @@ export function FinaleCanvas() {
     function animate() {
       const currentContext = canvasRef.current?.getContext("2d");
       if (!currentContext) return;
+      const bounds = canvasRef.current?.getBoundingClientRect();
+      if (!bounds) return;
       frame += 1;
       currentContext.fillStyle = "rgba(10, 8, 12, 0.2)";
-      currentContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
+      currentContext.fillRect(0, 0, bounds.width, bounds.height);
 
       if (frame % 82 === 0) {
         burst(
-          window.innerWidth * (0.12 + Math.random() * 0.76),
-          window.innerHeight * (0.12 + Math.random() * 0.62)
+          bounds.width * (0.12 + Math.random() * 0.76),
+          bounds.height * (0.12 + Math.random() * 0.62)
         );
       }
 
       if (pointer.active && frame % 2 === 0) {
         sparks.push({
-          x: pointer.x + (Math.random() - 0.5) * 8,
-          y: pointer.y + (Math.random() - 0.5) * 8,
-          vx: (Math.random() - 0.5) * 1.6,
-          vy: (Math.random() - 0.5) * 1.6,
-          life: 22 + Math.random() * 20,
-          maxLife: 42,
+          x: pointer.x + (Math.random() - 0.5) * 3,
+          y: pointer.y + (Math.random() - 0.5) * 3,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9,
+          life: 14 + Math.random() * 12,
+          maxLife: 26,
           color: COLORS[Math.floor(Math.random() * COLORS.length)],
           size: 1.3 + Math.random() * 2.4,
         });
