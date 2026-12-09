@@ -1,1 +1,1 @@
-export const FINAL_COLLECTION_MESSAGE = "Escribe aquí tu mensaje final.";
+export const FINAL_COLLECTION_MESSAGE = "Espero te guste mucho la sorpresa que te preparé, te amo muchisimo y espero que hayas disfrutado coleccionar las cartas tanto como yodisfrute haciendo la pagina, te amo muchisimo mi amor y recuerda que siempre estare para ti.";
