@@ -35,11 +35,19 @@ async function FinalContent() {
       <section className="finale-message">
         <p className="eyebrow">Colección completada</p>
         <h1>{FINAL_COLLECTION_MESSAGE}</h1>
-        <p>Espero te guste mucho la sorpresa que te preparé, te amo muchisimo y espero que hayas disfrutado coleccionar las cartas tanto como yo disfrute haciendo la pagina, te amo muchisimo mi amor y recuerda que siempre estare para ti
-          <link href="https://youtube.com/playlist?list=PLZGolex_1lnw&si=W4mEwT7wohQb7tKi"  rel="noopener noreferrer">
-            Aqui 
-          </link>
-          estan todos los videos que de las cartas de FNAF, para que puedas verlos
+        <p>
+          Espero te guste mucho la sorpresa que te preparé, te amo muchisimo y
+          espero que hayas disfrutado coleccionar las cartas tanto como yo
+          disfrute haciendo la pagina, te amo muchisimo mi amor y recuerda que
+          siempre estare para ti.{" "}
+          <a
+            href="https://youtube.com/playlist?list=PLZGolex_1lnw&si=W4mEwT7wohQb7tKi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Aquí
+          </a>{" "}
+          están todos los videos de las cartas de FNAF, para que puedas verlos.
         </p>
         <Link href="/" className="button-secondary">
           Volver a mi colección
